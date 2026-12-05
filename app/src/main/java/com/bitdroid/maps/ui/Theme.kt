@@ -175,7 +175,27 @@ fun bitScheme(context: Context, style: com.bitdroid.maps.data.AppStyle = com.bit
     com.bitdroid.maps.data.AppStyle.MATERIAL_YOU -> dynamicDarkColorScheme(context)
     com.bitdroid.maps.data.AppStyle.MAPS -> VioletScheme
     com.bitdroid.maps.data.AppStyle.CLASSIC -> BlueScheme
+    com.bitdroid.maps.data.AppStyle.HYPEROS -> HyperScheme
 }
+
+/** Xiaomi HyperOS-style light theme: white cards on soft gray, HyperOS blue accent. */
+private val HyperScheme = androidx.compose.material3.lightColorScheme(
+    primary = Color(0xFF1A7CFF), onPrimary = Color.White,
+    primaryContainer = Color(0xFFE3EEFF), onPrimaryContainer = Color(0xFF0A3E8F),
+    secondary = Color(0xFF5B6472), onSecondary = Color.White,
+    secondaryContainer = Color(0xFFEFF1F5), onSecondaryContainer = Color(0xFF1C1F24),
+    tertiary = Color(0xFFFF6A3D), onTertiary = Color.White,
+    tertiaryContainer = Color(0xFFFFEAE2), onTertiaryContainer = Color(0xFF7A2A0E),
+    background = Color(0xFFF5F6F8), onBackground = Color(0xFF111316),
+    surface = Color(0xFFF5F6F8), onSurface = Color(0xFF111316),
+    surfaceVariant = Color(0xFFE9ECF0), onSurfaceVariant = Color(0xFF6B7280),
+    outline = Color(0xFFB8BEC8), outlineVariant = Color(0xFFDCE0E6),
+    surfaceContainerLowest = Color.White, surfaceContainerLow = Color.White,
+    surfaceContainer = Color.White, surfaceContainerHigh = Color.White,
+    surfaceContainerHighest = Color(0xFFF0F2F5),
+    error = Color(0xFFE5484D), onError = Color.White,
+    errorContainer = Color(0xFFFFE5E5), onErrorContainer = Color(0xFFB3261E),
+)
 
 /** Material 3 dark tones from a lilac seed (bitDroid). */
 private val VioletScheme = androidx.compose.material3.darkColorScheme(
@@ -221,6 +241,17 @@ data class MapPalette(
     val label: Int, val labelStrong: Int, val routeStart: Int, val routeEnd: Int, val alt: Int, val pin: Int,
     /** Route time bubbles: chosen route pill + its text, other routes' pill. */
     val pill: Int = routeEnd, val onPill: Int = bg, val pillAlt: Int = road,
+    /** Outline around the route, and the color of the part you've already driven. */
+    val casing: Int = 0xFF0E0F12.toInt(), val trail: Int = 0xFF5C5F68.toInt(),
+)
+
+/** HyperOS: a bright, airy light map with a crisp blue route. */
+val hyperMapPalette = MapPalette(
+    bg = 0xFFEEF0F4.toInt(), block = 0xFFE1E4EA.toInt(), road = 0xFFFFFFFF.toInt(), roadMajor = 0xFFFFE3A3.toInt(),
+    water = 0xFFA8CDF5.toInt(), park = 0xFFCDEBC8.toInt(), label = 0xFF5C6370.toInt(), labelStrong = 0xFF1C1F24.toInt(),
+    routeStart = 0xFF1A7CFF.toInt(), routeEnd = 0xFF1A7CFF.toInt(), alt = 0xFF9BB8E0.toInt(), pin = 0xFFFF5A36.toInt(),
+    pill = 0xFF1A7CFF.toInt(), onPill = 0xFFFFFFFF.toInt(), pillAlt = 0xFFFFFFFF.toInt(),
+    casing = 0xFF0A57C2.toInt(), trail = 0xFFAEB4BD.toInt(),
 )
 
 /** The original dark map colors (Classic style). */
@@ -237,7 +268,8 @@ val mapsMapPalette = MapPalette(
     routeStart = 0xFF8F74F0.toInt(), routeEnd = 0xFFB9A4F0.toInt(), alt = 0xFF5A5568.toInt(), pin = 0xFFB9A4F0.toInt(),
 )
 
-fun paletteFor(style: com.bitdroid.maps.data.AppStyle, context: Context): MapPalette = mapPalette(bitScheme(context, style))
+fun paletteFor(style: com.bitdroid.maps.data.AppStyle, context: Context): MapPalette =
+    if (style == com.bitdroid.maps.data.AppStyle.HYPEROS) hyperMapPalette else mapPalette(bitScheme(context, style))
 
 fun mapPalette(s: ColorScheme) = MapPalette(
     // Neutral, Google-style dark map (just a hint of your color), so the route is the only bright thing on it.

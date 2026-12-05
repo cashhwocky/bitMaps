@@ -13,11 +13,13 @@ enum class AppStyle(val label: String, val emoji: String, val description: Strin
     MATERIAL_YOU("Wallpaper colors", "🎨", "Material You: colors from your wallpaper (default)"),
     MAPS("bitDroid lilac", "💜", "Material You in bitDroid's lilac"),
     CLASSIC("Ocean blue", "🌊", "Material You in a deep blue"),
+    HYPEROS("HyperOS", "🔷", "Light and clean, like Xiaomi HyperOS, with blue accents"),
 }
 
 /** What marks your position while navigating. */
 enum class Vehicle(val label: String, val emoji: String, val drawable: Int) {
     ARROW("Arrow", "➤", com.bitdroid.maps.R.drawable.ic_puck_google),
+    HYPER("HyperOS arrow", "🔷", com.bitdroid.maps.R.drawable.ic_puck_hyper),
     COOKIE("Cookie arrow", "🍪", com.bitdroid.maps.R.drawable.ic_puck_gps),
     COUPE_ORANGE("Z coupe · orange", "🧡", com.bitdroid.maps.R.drawable.ic_car_coupe_orange),
     COUPE_PURPLE("Z coupe · purple", "💜", com.bitdroid.maps.R.drawable.ic_car_coupe_purple),

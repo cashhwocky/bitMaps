@@ -110,6 +110,7 @@ import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
@@ -132,8 +133,9 @@ import java.util.Date
 // bitMaps, Material You: real Material 3 components and tonal colors from the wallpaper,
 // laid out like Google Maps (search on top, sheet at the bottom, bottom navigation bar).
 
-private val Green = Color(0xFF8CDBA0)
-private val Orange = Color(0xFFFFB454)
+// Readable on both dark themes and the light HyperOS theme.
+private val Green: Color @Composable get() = if (MaterialTheme.colorScheme.surface.luminance() > 0.5f) Color(0xFF12A150) else Color(0xFF8CDBA0)
+private val Orange: Color @Composable get() = if (MaterialTheme.colorScheme.surface.luminance() > 0.5f) Color(0xFFE07000) else Color(0xFFFFB454)
 
 private fun categoryIcon(label: String): ImageVector = when (label) {
     "Gas" -> Icons.Rounded.LocalGasStation

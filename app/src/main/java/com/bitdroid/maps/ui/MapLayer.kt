@@ -159,7 +159,7 @@ class MapController(private val context: Context, private var pal: MapPalette, p
     private fun routeGradient(glow: Boolean): Expression {
         val dim = if (glow) android.graphics.Color.TRANSPARENT
         // Driven part: plain gray, clearly different from the bright road ahead.
-        else 0xFF5C5F68.toInt()
+        else pal.trail
         val p = traveled
         return when {
             p <= 0f -> Expression.interpolate(
@@ -223,7 +223,7 @@ class MapController(private val context: Context, private var pal: MapPalette, p
         pal = p
         val s = style ?: return
         recolor(s)
-        routeCasing?.setProperties(PropertyFactory.lineColor(0xFF0E0F12.toInt()))
+        routeCasing?.setProperties(PropertyFactory.lineColor(pal.casing))
         altLine?.setProperties(PropertyFactory.lineColor(pal.alt))
         pinDot?.setProperties(PropertyFactory.circleColor(pal.pin))
         destDot?.setProperties(PropertyFactory.circleColor(pal.routeEnd))
@@ -282,7 +282,7 @@ class MapController(private val context: Context, private var pal: MapPalette, p
         routeCasing = LineLayer("bm-route-casing", "bm-route")
         below(
             routeCasing!!.withProperties(
-                PropertyFactory.lineColor(0xFF0E0F12.toInt()),
+                PropertyFactory.lineColor(pal.casing),
                 PropertyFactory.lineWidth(byZoom(11f, 34f)),
                 PropertyFactory.lineCap(Property.LINE_CAP_ROUND),
                 PropertyFactory.lineJoin(Property.LINE_JOIN_ROUND),

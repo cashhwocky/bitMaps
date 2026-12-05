@@ -262,7 +262,12 @@ fun StylePicker(vm: AppViewModel) {
                     .clip(shape)
                     .background(if (on) C.AccentDeep else C.Surface)
                     .border(2.dp, if (on) C.Accent else Color.Transparent, shape)
-                    .clickable(role = Role.RadioButton, onClickLabel = st.label) { s.appStyle = st }
+                    .clickable(role = Role.RadioButton, onClickLabel = st.label) {
+                        s.appStyle = st
+                        // Matching arrow: HyperOS gets its own; switching away puts the standard arrow back.
+                        if (st == com.bitdroid.maps.data.AppStyle.HYPEROS && s.vehicle == com.bitdroid.maps.data.Vehicle.ARROW) s.vehicle = com.bitdroid.maps.data.Vehicle.HYPER
+                        else if (st != com.bitdroid.maps.data.AppStyle.HYPEROS && s.vehicle == com.bitdroid.maps.data.Vehicle.HYPER) s.vehicle = com.bitdroid.maps.data.Vehicle.ARROW
+                    }
                     .padding(14.dp),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(14.dp),
@@ -277,6 +282,7 @@ fun StylePicker(vm: AppViewModel) {
                                 com.bitdroid.maps.data.AppStyle.MATERIAL_YOU -> Brush.linearGradient(listOf(Color(0xFFD9CCF6), Color(0xFFB9A4F0)))
                                 com.bitdroid.maps.data.AppStyle.MAPS -> Brush.linearGradient(listOf(Color(0xFF2A2833), Color(0xFF3E2F78)))
                                 com.bitdroid.maps.data.AppStyle.CLASSIC -> Brush.linearGradient(listOf(Color(0xFF7C4DFF), Color(0xFF2F6BFF)))
+                                com.bitdroid.maps.data.AppStyle.HYPEROS -> Brush.linearGradient(listOf(Color(0xFFFFFFFF), Color(0xFFBFD8FF)))
                             },
                         ),
                     contentAlignment = Alignment.Center,

@@ -46,6 +46,15 @@ class MainActivity : ComponentActivity() {
                 if (awake) window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
                 else window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
             }
+            // HyperOS is a light theme: dark status/nav bar icons there, light icons everywhere else.
+            val light = vm.settings.appStyle == com.bitdroid.maps.data.AppStyle.HYPEROS
+            LaunchedEffect(light) {
+                val t = android.graphics.Color.TRANSPARENT
+                enableEdgeToEdge(
+                    statusBarStyle = if (light) androidx.activity.SystemBarStyle.light(t, t) else androidx.activity.SystemBarStyle.dark(t),
+                    navigationBarStyle = if (light) androidx.activity.SystemBarStyle.light(t, t) else androidx.activity.SystemBarStyle.dark(t),
+                )
+            }
             BitTheme(vm.settings.appStyle) { BitMapsApp(vm, controller, onExit = { finish() }) }
         }
     }
